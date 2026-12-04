@@ -1,49 +1,182 @@
-﻿# CATATAN PROYEK LAPORKAMPUS
+﻿CATATAN PROYEK LAPORKAMPUS
 
-## Informasi Proyek
-- Nama: LaporKampus
-- Package: com.example.galih_laporkampus
-- Framework: Kotlin Multiplatform
-- Platform: Android, iOS, Desktop
+Nama: Galih Sigit Satrio
+Repository: Xist7/LatihanGalih-LaporKampus
+Framework: Kotlin Multiplatform
+Package: com.example.galih_laporkampus
+Platform: Android, iOS, Desktop
 
-## Log Pengerjaan
+PERSIAPAN PROYEK
 
-### Tanggal:
-4 Desember 2026
-Fitur atau pekerjaan:
+COMMIT 0 — Bersihkan proyek, tambah kotlinx-coroutines, rapikan CATATAN
 
-Modul 1 Bagian 1.1
-Deskripsi:
-Membuat Laporan kt
+Tebakan:
+Saya memperkirakan proyek dapat dijalankan kembali menggunakan template bawaan setelah kode percobaan sebelumnya dibersihkan. Penambahan dependency coroutines diperlukan agar fungsi seperti delay, async, await, dan runBlocking dapat digunakan.
+
 Hasil:
-Berhasil
 
-Modul 1 Bagian 1.2
+File main.kt Desktop berhasil dikembalikan ke kode bawaan template.
 
+Tiga file model lama berhasil dibersihkan.
 
-## Log Error
+Dependency kotlinx-coroutines-core berhasil ditambahkan.
 
-### Tanggal:
-4 Desember 2026
+Proyek berhasil dijalankan kembali di Android dan Desktop.
+
 Error:
-Modul 1 Bagian 1.2
-e: file:///C:/Users/Lenovo/AndroidStudioProjects/GalihLaporKampus/shared/src/commonMain/kotlin/com/example/galih_laporkampus/model/LaporanExt.kt:3:39 'when' expression must be exhaustive. Add the 'is Ditolak' branch or an 'else' branch.
-<a href="open.plugin.studio.bot">Fix with AI</a>
+[Tuliskan pesan error jika ada. Jika tidak ada, tulis: Tidak ditemukan error.]
 
-Dugaan Penyebab:
-Tidak ada When
+Penjelasan:
+Saya memahami bahwa kode main.kt bawaan berfungsi sebagai titik masuk aplikasi Desktop. Sementara itu, dependency coroutines diperlukan agar proyek dapat menggunakan fitur pemrograman asynchronous Kotlin. Membersihkan file percobaan juga membuat pengerjaan dimulai kembali dari kondisi template yang konsisten.
 
-Solusi:
-Tambahkan di Laporan.kt
-/ di warna()
-is StatusLaporan.Ditolak -> "merah"
+Yang saya ubah:
 
-// di label()
-is StatusLaporan.Ditolak -> "Ditolak: $alasan"
+Mengembalikan desktopApp/.../main.kt ke kode bawaan.
 
-Hasil Setelah Perbaikan:
-Error hilang
+Menghapus tiga file model lama.
 
-## Pembelajaran
+Mengubah package pada CATATAN.md menjadi com.example.galih_laporkampus.
 
-(Tuliskan hal baru yang dipahami selama pengerjaan)
+Menambahkan dependency kotlinx-coroutines-core pada gradle/libs.versions.toml.
+
+Menambahkan dependency coroutines pada shared/build.gradle.kts.
+
+MINGGU 2 — BAGIAN 1: MODEL DATA LAPORAN
+
+COMMIT 1 — M2-B1-S1: data class Laporan, StatusLaporan, label, ringkas
+
+Tebakan:
+Saya memperkirakan a.judul akan menampilkan judul awal, sedangkan b.judul menampilkan judul baru karena fungsi copy() menghasilkan objek baru. Saya juga memperkirakan perbandingan dua objek Laporan dengan seluruh properti yang sama akan menghasilkan true.
+
+Hasil:
+
+Keluaran program:
+
+Proyektor mati
+Proyektor mati total
+true
+#7 Proyektor mati, GKU 1 R201
+Menunggu petugas
+
+Error:
+Tidak ditemukan error setelah ketiga file model berhasil dibuat.
+
+Penjelasan:
+Fungsi copy() pada data class menghasilkan objek baru dengan perubahan pada properti yang ditentukan tanpa mengubah objek aslinya. Oleh karena itu, a.judul tetap bernilai "Proyektor mati", sedangkan b.judul menjadi "Proyektor mati total".
+
+Perbandingan a == Laporan(...) menghasilkan true karena Kotlin membandingkan isi properti pada data class, bukan hanya alamat objeknya. Kedua objek memiliki nilai properti yang sama.
+
+Yang saya ubah:
+
+Membuat model/Laporan.kt untuk menyimpan data laporan.
+
+Membuat model/StatusLaporan.kt menggunakan sealed class untuk mendefinisikan status laporan.
+
+Membuat model/LaporanExt.kt yang berisi fungsi warna(), label(), dan ringkas().
+
+Membuat program pengujian pada latihan/dasar/Main.kt.
+
+COMMIT 2 — M2-B1-S2: tambah StatusLaporan.Ditolak dan lengkapi when
+
+Tebakan:
+Saya memperkirakan penambahan status Ditolak pada sealed class akan menyebabkan error pada fungsi warna() dan label() karena kedua fungsi tersebut belum menangani status baru.
+
+Hasil:
+Setelah menambahkan Ditolak, muncul error pada dua ekspresi when. Setelah masing-masing ditambahkan cabang is StatusLaporan.Ditolak, program berhasil dikompilasi kembali.
+
+Error:
+
+Salin pesan error lengkap dari Build Output sebelum memperbaikinya.
+
+[TEMPEL ERROR LENGKAP DARI ANDROID STUDIO]
+
+Error pertama:
+[Error pada fungsi warna()]
+
+Error kedua:
+[Error pada fungsi label()]
+
+Penjelasan:
+Sealed class memungkinkan Kotlin mengetahui seluruh kemungkinan turunan dari suatu kelas. Ketika status baru ditambahkan, setiap ekspresi when yang menangani sealed class harus mencakup status tersebut.
+
+Saya tidak menggunakan else karena dengan mencantumkan setiap status secara langsung, compiler dapat membantu menemukan bagian yang belum diperbarui jika status baru ditambahkan lagi.
+
+Yang saya ubah:
+
+Menambahkan data class Ditolak(val alasan: String) pada StatusLaporan.kt.
+
+Menambahkan cabang is StatusLaporan.Ditolak -> "merah" pada warna().
+
+Menambahkan cabang is StatusLaporan.Ditolak -> "Ditolak: $alasan" pada label().
+
+Melakukan Build ulang untuk memastikan error sudah diperbaiki.
+
+COMMIT 3 — M2-B1-S3: Laporan.adaFoto tanpa !!
+
+Tebakan:
+Saya memperkirakan fungsi adaFoto() akan menghasilkan false jika fotoUrl bernilai null dan true jika terdapat alamat foto.
+
+Hasil:
+
+Keluaran pengujian:
+
+false
+true
+
+Objek pertama tidak memiliki foto karena fotoUrl bernilai null. Objek kedua memiliki foto karena fotoUrl diisi dengan "foto.jpg".
+
+Error:
+Tidak ditemukan error.
+
+Penjelasan:
+Saya menggunakan pemeriksaan fotoUrl != null untuk mengetahui apakah laporan memiliki foto. Pemeriksaan ini lebih aman daripada menggunakan operator !! karena operator !! dapat menyebabkan NullPointerException apabila nilainya ternyata null.
+
+Saya memilih memeriksa null secara langsung karena pada soal ini kondisi utama yang ingin diperiksa adalah apakah nilai fotoUrl tersedia.
+
+Yang saya ubah:
+
+Menambahkan fungsi ekstensi Laporan.adaFoto() pada LaporanExt.kt.
+
+Menambahkan dua pengujian pada latihan/dasar/Main.kt, yaitu laporan tanpa foto dan laporan dengan foto.
+
+MINGGU 2 — BAGIAN 2: COROUTINES
+
+COMMIT 4 — M2-B2-S1: ukur async vs berurutan dengan delay 1500
+
+Tebakan:
+Saya memperkirakan proses yang dijalankan menggunakan async secara bersamaan akan membutuhkan waktu sekitar 1500 ms karena kedua proses berjalan bersamaan dan waktu yang dibutuhkan mengikuti proses yang paling lama.
+
+Sementara itu, proses berurutan diperkirakan membutuhkan waktu sekitar 2500 ms karena waktu kedua proses dijumlahkan, yaitu 1000 ms ditambah 1500 ms.
+
+Hasil:
+
+Hasil pengujian setelah delay(800) pada ambilRiwayat() diubah menjadi delay(1500):
+
+Bersamaan: [ISI HASIL PENGUKURAN] ms
+Berurutan: [ISI HASIL PENGUKURAN] ms
+
+Perbandingan:
+
+Waktu bersamaan: [hasil aktual] ms.
+
+Waktu berurutan: [hasil aktual] ms.
+
+Error:
+[Tuliskan error jika ada. Jika tidak ada, tulis: Tidak ditemukan error.]
+
+Penjelasan:
+async memungkinkan beberapa proses asynchronous dimulai tanpa harus menunggu proses sebelumnya selesai. Pada pengujian ini, ambilLaporan() dan ambilRiwayat() dimulai bersamaan, kemudian hasil keduanya ditunggu menggunakan await().
+
+Ketika dijalankan secara bersamaan, waktu total mendekati proses yang paling lama. Sebaliknya, ketika dijalankan berurutan, waktu kedua proses dijumlahkan karena proses kedua baru dimulai setelah proses pertama selesai.
+
+Yang saya ubah:
+
+Membuat data/LaporanSumber.kt.
+
+Membuat fungsi suspend ambilLaporan() dan ambilRiwayat().
+
+Mengubah delay ambilRiwayat() dari 800 ms menjadi 1500 ms.
+
+Membuat program pengujian pada latihan/ukurwaktu/Main.kt.
+
+Membandingkan waktu eksekusi menggunakan async, await, dan measureTimeMi
