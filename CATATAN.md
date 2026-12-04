@@ -180,3 +180,39 @@ Mengubah delay ambilRiwayat() dari 800 ms menjadi 1500 ms.
 Membuat program pengujian pada latihan/ukurwaktu/Main.kt.
 
 Membandingkan waktu eksekusi menggunakan async, await, dan measureTimeMi
+
+COMMIT 5 — M2-B2-S2: async await satu baris, waktu kembali 1800 ms
+
+Tebakan:
+Saya memperkirakan penggunaan async { }.await() secara langsung dalam satu baris akan menghasilkan waktu sekitar 1800 ms. Hal ini karena program akan menunggu proses pertama selesai sebelum memulai proses kedua.
+
+Hasil:
+
+Keluaran program:
+
+Proyektor mati
+[DENGAN HASIL RIWAYAT]
+Satu baris: [ISI HASIL PENGUKURAN] ms
+
+Waktu yang diperoleh: [hasil aktual] ms.
+
+Error:
+Tidak ditemukan error.
+
+Penjelasan:
+Walaupun menggunakan async, pemanggilan await() langsung setelah proses pertama membuat coroutine menunggu hasilnya terlebih dahulu. Akibatnya, proses kedua belum dimulai ketika proses pertama masih berjalan.
+
+Hal tersebut membuat kedua proses berjalan secara berurutan, sehingga waktu total mendekati 1000 ms ditambah 800 ms atau sekitar 1800 ms.
+
+Berbeda dengan soal sebelumnya, kedua proses harus dimulai terlebih dahulu menggunakan async, kemudian hasilnya ditunggu menggunakan await() agar dapat berjalan bersamaan.
+
+Yang saya ubah:
+
+Mengembalikan delay ambilRiwayat() menjadi 800 ms.
+
+Membuat program pengujian pada latihan/awaitsatubaris/Main.kt.
+
+Menggunakan async { ambilLaporan(7) }.await() dan async { ambilRiwayat(7) }.await().
+
+Mengukur waktu eksekusi menggunakan measureTimeMillis.
+
