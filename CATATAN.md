@@ -380,3 +380,42 @@ Mengimplementasikan fungsi ambil() dan pantau().
 Membuat tiga emisi laporan dengan status Baru, Diproses, dan Selesai.
 
 Membuat pengujian pada latihan/sumberpalsu/Main.kt.
+
+MINGGU 3 — BAGIAN 1: COMPOSABLE
+
+COMMIT 10 — M3-B1-S1: SapaanPelapor di commonMain/ui
+
+Tebakan:
+Saya memperkirakan fungsi SapaanPelapor() dapat digunakan di berbagai platform karena dibuat di dalam commonMain. Ketika diberikan nama "Rina", aplikasi akan menampilkan tulisan "Halo, Rina".
+
+Hasil:
+
+Aplikasi Desktop berhasil menampilkan sapaan.
+
+Aplikasi Android berhasil menampilkan sapaan.
+
+Ukuran teks ditampilkan sebesar 24 sp.
+
+Error:
+Tidak ditemukan error.
+
+Penjelasan:
+@Composable digunakan untuk menandai fungsi yang dapat membangun tampilan menggunakan Jetpack Compose atau Compose Multiplatform.
+
+Dengan meletakkan fungsi pada commonMain, komponen tersebut dapat digunakan bersama oleh platform yang didukung tanpa perlu membuat implementasi tampilan yang terpisah.
+
+Bukti screenshot:
+
+docs/screenshots/m3-b1-s1-desktop.png
+
+docs/screenshots/m3-b1-s1-android.png
+
+Yang saya ubah:
+
+Membuat package ui pada shared/src/commonMain/kotlin/com/example/galih_laporkampus/.
+
+Membuat ui/SapaanPelapor.kt.
+
+Membuat fungsi composable SapaanPelapor(nama: String).
+
+Menguji tampilan pada Desktop dan Android.
