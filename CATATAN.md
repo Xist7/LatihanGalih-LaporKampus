@@ -666,3 +666,58 @@ Menggabungkan kedua composable di dalam Box.
 Menukar urutan komponen untuk mengamati perbedaan lapisan.
 
 Mengembalikan urutan awal sebelum commit.
+
+COMMIT 17 — M3-B2-S4: UjiPadding, gambar kertas dan bukti emulator
+
+Tebakan:
+Sebelum menjalankan program, saya memperkirakan modifier akan menghasilkan tiga lapisan.
+
+Dari luar ke dalam:
+
+Padding pertama sebesar 16 dp menjadi ruang kosong di luar background.
+
+Background berwarna biru menjadi area utama.
+
+Padding kedua sebesar 8 dp memberikan jarak antara tepi background dan teks.
+
+Hasil:
+
+Hasil pengujian pada emulator:
+
+[Deskripsikan hasil tampilan yang sebenarnya dan bandingkan dengan gambar prediksi.]
+
+Perbandingan dengan gambar kertas:
+
+[Apakah hasilnya sesuai dengan prediksi? Jelaskan jika terdapat perbedaan.]
+
+Error:
+[Tuliskan error jika ada. Jika tidak ada, tulis: Tidak ditemukan error.]
+
+Penjelasan:
+Urutan modifier memengaruhi bagaimana tampilan dibentuk. Pada contoh ini, padding(16.dp) diletakkan sebelum background(), sehingga ruang 16 dp berada di luar area berwarna.
+
+Kemudian padding(8.dp) diletakkan setelah background(), sehingga ruang tersebut berada di dalam area berwarna dan memperbesar jarak antara tepi background dengan teks.
+
+Hal ini menunjukkan bahwa urutan modifier tidak boleh dianggap sama karena setiap modifier memengaruhi hasil berdasarkan posisinya.
+
+Bukti screenshot dan dokumentasi:
+
+docs/screenshots/m3-b2-s4-gambar-kertas.png
+
+docs/screenshots/m3-b2-s4-emulator.png
+
+Yang saya ubah:
+
+Membuat ui/UjiPadding.kt.
+
+Menggunakan Box sebagai wadah teks.
+
+Menambahkan padding 16 dp sebelum background.
+
+Menambahkan background berwarna biru.
+
+Menambahkan padding 8 dp setelah background.
+
+Membuat gambar prediksi di kertas.
+
+Membandingkan gambar prediksi dengan hasil pada emulator.
