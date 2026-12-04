@@ -524,3 +524,60 @@ Membuat ui/IkonAksi.kt.
 Menggunakan ikon Add, Place, dan Warning.
 
 Memberikan contentDescription pada setiap ikon.
+
+MINGGU 3 — BAGIAN 2: COLUMN, ROW, BOX, DAN MODIFIER
+
+COMMIT 14 — M3-B2-S1: LayarDaftar, uji spacedBy SpaceBetween Center
+
+Tebakan:
+Saya memperkirakan perubahan nilai verticalArrangement akan memengaruhi posisi dan jarak komponen di dalam Column.
+
+Saya memperkirakan:
+
+spacedBy(12.dp) memberikan jarak tetap antar komponen.
+
+SpaceBetween menempatkan komponen pertama di atas dan komponen terakhir di bawah.
+
+Center mengumpulkan seluruh komponen di bagian tengah layar.
+
+Hasil:
+
+Percobaan 1 — Arrangement.spacedBy(12.dp):
+
+[Deskripsikan hasil tampilan yang sebenarnya.]
+
+Percobaan 2 — Arrangement.SpaceBetween:
+
+[Deskripsikan hasil tampilan yang sebenarnya.]
+
+Percobaan 3 — Arrangement.Center:
+
+[Deskripsikan hasil tampilan yang sebenarnya.]
+
+Error:
+[Tuliskan error jika ada. Jika tidak ada, tulis: Tidak ditemukan error.]
+
+Penjelasan:
+Column menyusun komponen secara vertikal. Properti verticalArrangement mengatur bagaimana komponen tersebut ditempatkan sepanjang tinggi Column.
+
+spacedBy(12.dp) memberikan jarak tetap sebesar 12 dp antar komponen. SpaceBetween membagi ruang kosong di antara komponen, sedangkan Center menempatkan seluruh kelompok komponen di tengah area yang tersedia.
+
+Bukti screenshot:
+
+docs/screenshots/m3-b2-s1-spacedby.png
+
+docs/screenshots/m3-b2-s1-spacebetween.png
+
+docs/screenshots/m3-b2-s1-center.png
+
+Yang saya ubah:
+
+Membuat data/DataContoh.kt berisi lima data laporan.
+
+Membuat ui/LayarDaftar.kt.
+
+Menampilkan judul aplikasi, jumlah laporan, dan tiga laporan pertama.
+
+Menguji tiga variasi verticalArrangement.
+
+Mengembalikan susunan akhir ke Arrangement.spacedBy(12.dp).
