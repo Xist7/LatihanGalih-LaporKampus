@@ -14,6 +14,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 fun UjiRotasi() {
     var teksRemember by remember { mutableStateOf("") }
     var teksSaveable by rememberSaveable { mutableStateOf("") }
+    val judulState = remember { mutableStateOf("") }
+    var judulSaveable by rememberSaveable { mutableStateOf("") }
 
     Column {
         OutlinedTextField(
