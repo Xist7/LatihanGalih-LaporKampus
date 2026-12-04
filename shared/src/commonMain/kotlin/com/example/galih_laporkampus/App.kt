@@ -23,16 +23,48 @@ import com.example.galih_laporkampus.data.buatDaftarUji200
 import com.example.galih_laporkampus.ui.LayarDaftar
 import com.example.galih_laporkampus.data.PenyimpananLaporan
 import com.example.galih_laporkampus.model.Laporan
-@Composable
-@Preview
-fun App() {
-    val semua by PenyimpananLaporan.semua.collectAsState()
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
+import com.example.galih_laporkampus.navigation.*
+import com.example.galih_laporkampus.ui.LayarDaftar
+import com.example.galih_laporkampus.ui.FormLaporanScreen
+import androidx.compose.material3.Text
 
+@Composable
+fun App() {
     MaterialTheme {
-        LayarDaftar(
-            semua = semua,
-            bukaDetail = { id -> println("Buka detail $id") },
-            bukaForm = { println("Buka form") }
-        )
+        val nav = rememberNavController()
+        NavHost(
+            navController = nav,
+            startDestination = RuteBeranda
+        ) {
+            composable<RuteBeranda> {
+                val semua by PenyimpananLaporan.semua.collectAsState()
+                LayarDaftar(
+                    semua = semua,
+                    bukaDetail = { id -> nav.navigate(RuteDetail(id)) },
+                    bukaForm = { nav.navigate(RuteForm) }
+                )
+            }
+            composable<RuteForm> {
+                FormLaporanScreen(
+                    selesai = { nav.popBackStack() }
+                )
+            }
+            composable<RuteDetail> { entry ->
+                val route = entry.toRoute<RuteDetail>()
+                Text("Detail laporan id ${route.id}")
+            }
+            composable<RuteAsisten> {
+                Text("Halaman Asisten")
+            }
+            composable<RuteProfil> {
+                Text("Halaman Profil")
+            }
+        }
     }
 }
