@@ -2,7 +2,7 @@
 
 ## Informasi Proyek
 - Nama: LaporKampus
-- Package: id.ac.itera.laporkampus
+- Package: com.example.galih_laporkampus
 - Framework: Kotlin Multiplatform
 - Platform: Android, iOS, Desktop
 
