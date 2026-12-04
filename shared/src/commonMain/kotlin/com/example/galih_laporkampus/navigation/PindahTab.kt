@@ -12,6 +12,7 @@ fun pindahTab(
             saveState = true
         }
         launchSingleTop = true
+
         restoreState = true
     }
 }
