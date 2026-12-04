@@ -419,3 +419,36 @@ Membuat ui/SapaanPelapor.kt.
 Membuat fungsi composable SapaanPelapor(nama: String).
 
 Menguji tampilan pada Desktop dan Android.
+
+COMMIT 11 — M3-B1-S2: HalamanSapa, error composable dan perbaikannya
+
+Tebakan:
+Saya memperkirakan pemanggilan SapaanPelapor() dari fungsi Kotlin biasa akan menghasilkan error karena fungsi tersebut merupakan fungsi composable.
+
+Hasil:
+Sebelum diperbaiki, pemanggilan SapaanPelapor() dari fungsi biasa menghasilkan error. Setelah fungsi HalamanSapa() diberi anotasi @Composable, program berhasil dikompilasi dan dijalankan.
+
+Error:
+
+[TEMPEL PESAN ERROR LENGKAP DARI ANDROID STUDIO]
+
+Contoh pesan error yang diharapkan:
+
+@Composable invocations can only happen from the context of a @Composable function
+
+Penjelasan:
+Fungsi composable hanya dapat dipanggil dari fungsi composable lainnya karena pemanggilan tersebut membutuhkan lingkungan Compose untuk mengatur dan membangun tampilan.
+
+Fungsi biasa tidak memiliki konteks tersebut. Oleh karena itu, HalamanSapa() harus diberi anotasi @Composable agar dapat memanggil SapaanPelapor().
+
+Yang saya ubah:
+
+Membuat ui/HalamanSapa.kt.
+
+Awalnya membuat fungsi HalamanSapa() tanpa anotasi @Composable untuk mengamati error.
+
+Menambahkan import androidx.compose.runtime.Composable.
+
+Menambahkan anotasi @Composable pada HalamanSapa().
+
+Memanggil HalamanSapa() dari App().
