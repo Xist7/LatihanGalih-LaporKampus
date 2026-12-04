@@ -216,3 +216,38 @@ Menggunakan async { ambilLaporan(7) }.await() dan async { ambilRiwayat(7) }.awai
 
 Mengukur waktu eksekusi menggunakan measureTimeMillis.
 
+COMMIT 6 — M2-B2-S3: muatDetail dengan withContext Dispatchers.IO
+
+Tebakan:
+Saya memperkirakan withContext(Dispatchers.IO) dapat digunakan untuk menjalankan pekerjaan pada dispatcher IO dan mengembalikan hasilnya setelah proses selesai.
+
+Saya juga memperkirakan import kotlinx.coroutines.IO diperlukan agar Dispatchers.IO dapat dikenali pada Kotlin Multiplatform.
+
+Hasil:
+
+Keluaran program:
+
+#7 Proyektor mati, GKU 1 R201
+
+Program berhasil dijalankan setelah import yang diperlukan ditambahkan.
+
+Error:
+
+Salin pesan error sebenarnya sebelum memperbaikinya.
+
+[TEMPEL ERROR LENGKAP]
+
+Unresolved reference: IO
+
+Penjelasan:
+withContext() digunakan untuk menjalankan suatu pekerjaan menggunakan coroutine context atau dispatcher yang ditentukan. Dalam soal ini, Dispatchers.IO digunakan untuk pekerjaan yang berkaitan dengan operasi input/output. Setelah pekerjaan selesai, hasilnya dikembalikan kepada pemanggil.
+
+Yang saya ubah:
+
+Menambahkan import Dispatchers, IO, dan withContext.
+
+Membuat fungsi suspend muatDetail() pada LaporanSumber.kt.
+
+Menggunakan withContext(Dispatchers.IO) untuk memanggil ambilLaporan().
+
+Membuat program pengujian pada latihan/muatdetail/Main.kt.

@@ -1,5 +1,6 @@
 package com.example.galih_laporkampus.model
 
+
 data class Laporan(
     val id: Int,
     val judul: String,
