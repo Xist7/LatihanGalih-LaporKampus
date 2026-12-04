@@ -615,3 +615,54 @@ Memberikan Modifier.weight(1f) pada teks waktu.
 Menambahkan background berbeda agar pembagian ruang terlihat.
 
 Menguji menggunakan lokasi pendek dan lokasi panjang.
+
+COMMIT 16 — M3-B2-S3: LabelStatus, FotoLaporan, uji urutan anak Box
+
+Tebakan:
+Saya memperkirakan label status akan terlihat di bagian kanan atas ketika LabelStatus() diletakkan setelah FotoAtauKosong() di dalam Box.
+
+Jika urutannya ditukar, saya memperkirakan label akan tertutup oleh komponen foto karena komponen yang ditulis belakangan akan digambar di atas komponen sebelumnya.
+
+Hasil:
+
+Percobaan 1 — Urutan awal:
+
+FotoAtauKosong() kemudian LabelStatus().
+
+Hasil: Label status terlihat di pojok kanan atas.
+
+Percobaan 2 — Urutan ditukar:
+
+LabelStatus() kemudian FotoAtauKosong().
+
+Hasil: Label status tertutup oleh komponen foto.
+
+Setelah urutan dikembalikan, label terlihat kembali.
+
+Error:
+Tidak ditemukan error.
+
+Penjelasan:
+Box memungkinkan beberapa komponen ditempatkan pada area yang sama. Komponen di dalam Box digambar berdasarkan urutan penulisannya.
+
+Komponen yang ditulis belakangan akan berada di lapisan atas. Oleh karena itu, ketika FotoAtauKosong() diletakkan setelah LabelStatus(), area foto yang memenuhi kotak akan menutupi label.
+
+Bukti screenshot:
+
+docs/screenshots/m3-b2-s3-label-terlihat.png
+
+docs/screenshots/m3-b2-s3-label-tertutup.png
+
+Yang saya ubah:
+
+Membuat ui/LabelStatus.kt untuk menampilkan label status laporan.
+
+Membuat ui/FotoLaporan.kt untuk menampilkan area foto atau informasi ketika foto belum tersedia.
+
+Menambahkan dukungan untuk status Baru, Diproses, Selesai, dan Ditolak.
+
+Menggabungkan kedua composable di dalam Box.
+
+Menukar urutan komponen untuk mengamati perbedaan lapisan.
+
+Mengembalikan urutan awal sebelum commit.
