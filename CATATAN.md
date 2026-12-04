@@ -488,3 +488,39 @@ Menambahkan Button, OutlinedButton, dan TextButton.
 Menambahkan teks pada setiap tombol.
 
 Menguji tampilan melalui App().
+
+COMMIT 13 — M3-B1-S4: contentDescription pada tiga ikon
+
+Tebakan:
+Saya memperkirakan ketiga ikon akan dapat ditampilkan setelah library Material Icons ditambahkan. Setiap ikon juga akan memiliki deskripsi yang menjelaskan fungsi atau maknanya.
+
+Hasil:
+Ketiga ikon berhasil ditampilkan:
+
+Add: Buat laporan baru.
+
+Place: Lokasi kerusakan.
+
+Warning: Prioritas tinggi.
+
+Error:
+[Tuliskan error Gradle atau import jika ditemukan. Jika tidak ada, tulis: Tidak ditemukan error.]
+
+Penjelasan:
+contentDescription digunakan untuk memberikan informasi mengenai fungsi atau makna ikon kepada teknologi bantu seperti screen reader.
+
+Deskripsi sebaiknya menjelaskan tujuan ikon, bukan hanya bentuk visualnya. Contohnya, "Buat laporan baru" lebih informatif daripada "Ikon plus".
+
+contentDescription dapat bernilai null jika ikon hanya bersifat dekoratif dan informasi yang sama sudah tersedia melalui teks lain di dekatnya.
+
+Yang saya ubah:
+
+Menambahkan library material-icons-core pada gradle/libs.versions.toml.
+
+Menambahkan dependency ikon pada shared/build.gradle.kts.
+
+Membuat ui/IkonAksi.kt.
+
+Menggunakan ikon Add, Place, dan Warning.
+
+Memberikan contentDescription pada setiap ikon.
