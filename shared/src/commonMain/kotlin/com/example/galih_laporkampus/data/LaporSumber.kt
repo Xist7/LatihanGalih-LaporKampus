@@ -5,6 +5,9 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.withContext
+import com.example.galih_laporkampus.model.StatusLaporan
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flow
 
 suspend fun ambilLaporan(id: Int): Laporan {
     delay(1000)
@@ -21,3 +24,11 @@ suspend fun muatDetail(id: Int): Laporan =
     withContext(Dispatchers.IO) {
         ambilLaporan(id)
     }
+
+fun pantauStatus(id: Int): Flow<StatusLaporan> = flow {
+    emit(StatusLaporan.Baru)
+    delay(1500)
+    emit(StatusLaporan.Diproses("Pak Joko"))
+    delay(2000)
+    emit(StatusLaporan.Selesai("Lampu proyektor diganti"))
+}

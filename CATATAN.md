@@ -251,3 +251,48 @@ Membuat fungsi suspend muatDetail() pada LaporanSumber.kt.
 Menggunakan withContext(Dispatchers.IO) untuk memanggil ambilLaporan().
 
 Membuat program pengujian pada latihan/muatdetail/Main.kt.
+
+MINGGU 2 — BAGIAN 3: FLOW
+
+COMMIT 7 — M2-B3-S1: collect dua kali, Flow cold
+
+Tebakan:
+Saya memperkirakan setiap pemanggilan collect akan menjalankan kembali seluruh isi Flow dari awal. Karena terdapat tiga status dan dua kali pengumpulan, saya memperkirakan keenam status akan ditampilkan dengan waktu total sekitar 7000 ms.
+
+Hasil:
+
+Keluaran program:
+
+Collect pertama:
+Menunggu petugas
+Ditangani Pak Joko
+Selesai: Lampu proyektor diganti
+
+Collect kedua:
+Menunggu petugas
+Ditangani Pak Joko
+Selesai: Lampu proyektor diganti
+
+Total: [ISI HASIL PENGUKURAN] ms
+
+Waktu yang diperoleh: [hasil aktual] ms.
+
+Error:
+Tidak ditemukan error.
+
+Penjelasan:
+Flow pada contoh ini bersifat cold stream. Artinya, proses di dalam flow { } baru dijalankan ketika ada pemanggilan collect.
+
+Setiap kali collect dipanggil, Flow akan memulai kembali proses dari awal. Oleh karena itu, ketiga status dipancarkan sebanyak dua kali.
+
+Total waktu mendekati 7000 ms karena setiap pengumpulan membutuhkan waktu sekitar 3500 ms, yaitu 1500 ms ditambah 2000 ms.
+
+Yang saya ubah:
+
+Menambahkan fungsi pantauStatus() pada LaporanSumber.kt.
+
+Menggunakan flow { } dan emit() untuk memancarkan tiga status laporan.
+
+Membuat program pengujian pada latihan/collectdua/Main.kt.
+
+Melakukan collect sebanyak dua kali dan mengukur waktu eksekusinya.
