@@ -452,3 +452,39 @@ Menambahkan import androidx.compose.runtime.Composable.
 Menambahkan anotasi @Composable pada HalamanSapa().
 
 Memanggil HalamanSapa() dari App().
+
+COMMIT 12 — M3-B1-S3: TombolAksi dengan tiga jenis tombol
+
+Tebakan:
+Saya memperkirakan ketiga jenis tombol akan memiliki tampilan yang berbeda sesuai fungsi masing-masing, meskipun belum diberikan aksi ketika ditekan.
+
+Hasil:
+Aplikasi berhasil menampilkan tiga tombol:
+
+Button dengan tulisan "Kirim Laporan".
+
+OutlinedButton dengan tulisan "Simpan Draf".
+
+TextButton dengan tulisan "Batal".
+
+Ketiganya berhasil ditampilkan dalam susunan Column.
+
+Error:
+Tidak ditemukan error.
+
+Penjelasan:
+Compose menyediakan beberapa jenis tombol dengan tampilan yang berbeda. Button memiliki tampilan utama yang lebih menonjol, OutlinedButton memiliki garis tepi, sedangkan TextButton ditampilkan dengan gaya teks sederhana.
+
+Ketiganya menggunakan parameter onClick untuk menentukan tindakan yang dilakukan ketika tombol ditekan.
+
+Yang saya ubah:
+
+Membuat ui/TombolAksi.kt.
+
+Menggunakan Column untuk menyusun tombol secara vertikal.
+
+Menambahkan Button, OutlinedButton, dan TextButton.
+
+Menambahkan teks pada setiap tombol.
+
+Menguji tampilan melalui App().
