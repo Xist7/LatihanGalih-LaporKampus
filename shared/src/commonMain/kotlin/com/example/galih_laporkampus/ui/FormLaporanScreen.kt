@@ -8,6 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.compose.runtime.LaunchedEffect
 
 @Composable
 fun FormLaporanScreen(
@@ -35,6 +36,10 @@ fun FormLaporanScreen(
 
         if (state.pesanGalat.isNotEmpty()) {
             Text(state.pesanGalat)
+        }
+
+        LaunchedEffect(Unit) {
+            println("FormLaporanScreen dibuka")
         }
 
         Button(onClick = {
