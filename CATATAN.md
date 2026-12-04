@@ -848,3 +848,56 @@ Menggunakan KartuLaporan() pada setiap item.
 Menambahkan callback untuk mencetak ID laporan yang dipilih.
 
 Menguji scrolling dan callback kartu.
+
+MINGGU 4 — STATE, STATE HOISTING, DAN VIEWMODEL
+
+COMMIT 21 — M4-B1-S1: state FormLaporan dengan variabel biasa dan remember
+
+Tebakan:
+Saya memperkirakan variabel lokal biasa seperti var judul = "" tidak dapat mempertahankan perubahan teks ketika terjadi recomposition. Sebaliknya, penggunaan remember dan mutableStateOf akan membuat Compose mengamati perubahan nilai dan memperbarui tampilan.
+
+Hasil:
+
+Percobaan 1 — Variabel biasa:
+
+[Catat apa yang terjadi ketika mengetik beberapa karakter dan apakah teks tetap tampil.]
+
+Log yang muncul:
+
+[TEMPEL LOG YANG BENAR-BENAR MUNCUL]
+
+Percobaan 2 — Menggunakan remember:
+
+[Catat perubahan tampilan setelah mengetik.]
+
+Percobaan 3 — Menghapus remember:
+
+[Catat apa yang terjadi setelah remember dihapus.]
+
+Setelah pengujian, kode dikembalikan menggunakan remember.
+
+Error:
+[Tuliskan error jika ada. Jika tidak ada, tulis: Tidak ditemukan error.]
+
+Penjelasan:
+Variabel lokal biasa tidak diamati oleh Compose. Ketika recomposition terjadi, fungsi composable dapat dijalankan kembali sehingga nilai variabel lokal dapat kembali ke nilai awal.
+
+mutableStateOf membuat nilai menjadi state yang dapat diamati oleh Compose. Ketika nilainya berubah, Compose dapat menjadwalkan recomposition agar tampilan diperbarui.
+
+remember mempertahankan objek state selama composable tetap berada dalam komposisi. Namun, remember sendiri tidak menjamin nilai bertahan ketika Activity dibuat ulang, misalnya karena rotasi perangkat.
+
+Yang saya ubah:
+
+Membuat ui/form/FormLaporan.kt.
+
+Membuat percobaan menggunakan variabel lokal biasa.
+
+Menghubungkan nilai judul dengan OutlinedTextField.
+
+Menambahkan println() pada onValueChange.
+
+Mengubah variabel menjadi remember { mutableStateOf("") }.
+
+Menambahkan teks untuk mengamati perubahan judul.
+
+Menguji dengan dan tanpa remember.
