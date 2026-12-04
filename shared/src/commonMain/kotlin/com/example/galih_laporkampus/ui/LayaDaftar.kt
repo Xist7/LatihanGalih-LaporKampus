@@ -8,9 +8,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.galih_laporkampus.model.Laporan
+import com.example.galih_laporkampus.model.StatusLaporan
 
 @Composable
 fun LayarDaftar(semua: List<Laporan>) {
+    val laporanTampil = semua
+        .filter { it.status !is StatusLaporan.Selesai }
+        .sortedByDescending { it.id }
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -18,9 +22,12 @@ fun LayarDaftar(semua: List<Laporan>) {
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Text("LaporKampus", fontSize = 28.sp)
-        Text("${semua.size} laporan aktif", color = Color.Gray)
-        semua.take(3).forEach {
-            Text(it.judul)
+        Text("${laporanTampil.size} laporan aktif", color = Color.Gray)
+        laporanTampil.forEach { laporan ->
+            KartuLaporan(
+                ringkas = laporan,
+                onKlik = { println("Laporan ${laporan.id} dipilih") }
+            )
         }
     }
 }

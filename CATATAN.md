@@ -761,3 +761,39 @@ Menambahkan Modifier.clickable() dengan callback onKlik.
 
 Menguji tiga variasi callback.
 
+COMMIT 19 — M3-B3-S2: filter dan urutkan daftar laporan
+
+Tebakan:
+Saya memperkirakan laporan dengan status Selesai tidak akan muncul pada daftar hasil filter. Setelah itu, laporan akan diurutkan berdasarkan ID dari yang terbesar ke terkecil.
+
+Hasil:
+
+Daftar sebelum filter: [Tuliskan jumlah dan data laporan awal.]
+
+Daftar setelah filter dan pengurutan:
+
+[Tempelkan hasil daftar yang benar-benar ditampilkan.]
+
+Laporan dengan status Selesai tidak ditampilkan, sedangkan laporan lainnya diurutkan berdasarkan ID secara menurun.
+
+Error:
+[Tuliskan error jika ada. Jika tidak ada, tulis: Tidak ditemukan error.]
+
+Penjelasan:
+Fungsi filter() digunakan untuk membuat daftar baru yang hanya berisi laporan yang memenuhi kondisi tertentu. Pada percobaan ini, laporan dengan status Selesai dikeluarkan dari daftar.
+
+Kemudian sortedByDescending() digunakan untuk mengurutkan laporan berdasarkan ID dari nilai terbesar ke terkecil.
+
+Daftar asli tidak dihapus atau diubah. Kedua operasi tersebut menghasilkan daftar turunan yang digunakan untuk tampilan.
+
+Yang saya ubah:
+
+Menambahkan import StatusLaporan.
+
+Membuat daftar turunan bernama laporanTampil.
+
+Menggunakan filter untuk menghilangkan laporan berstatus Selesai.
+
+Menggunakan sortedByDescending berdasarkan ID laporan.
+
+Menampilkan daftar hasil pengolahan.
