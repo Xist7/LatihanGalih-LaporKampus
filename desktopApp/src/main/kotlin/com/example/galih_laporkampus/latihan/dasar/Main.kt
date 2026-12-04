@@ -10,4 +10,7 @@ fun main() {
     println(a == Laporan(7, "Proyektor mati", "GKU 1 R201", null))
     println(a.ringkas())
     println(a.status.label())
+
+    println(a.adaFoto())
+    println(a.copy(fotoUrl = "foto.jpg").adaFoto())
 }
