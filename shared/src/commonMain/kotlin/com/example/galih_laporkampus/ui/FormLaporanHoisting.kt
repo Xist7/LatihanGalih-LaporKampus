@@ -25,6 +25,12 @@ fun FormLaporanHoisting() {
         ) {
             Text("Kosongkan")
         }
+        /*KolomTeks(
+            label = "Judul",
+            nilai = judul,
+            onNilaiBerubah = { /* state tidak diubah */ }
+        )*/
+        // Bentuk benar:
         KolomTeks(
             label = "Judul",
             nilai = judul,
