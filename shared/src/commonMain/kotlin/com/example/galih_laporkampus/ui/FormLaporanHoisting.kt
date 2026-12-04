@@ -7,6 +7,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.material3.Button
 
 @Composable
 fun FormLaporanHoisting() {
@@ -15,6 +16,15 @@ fun FormLaporanHoisting() {
     var deskripsi by remember { mutableStateOf("") }
 
     Column {
+        Button(
+            onClick = {
+                judul = ""
+                lokasi = ""
+                deskripsi = ""
+            }
+        ) {
+            Text("Kosongkan")
+        }
         KolomTeks(
             label = "Judul",
             nilai = judul,
