@@ -1,6 +1,9 @@
+
 package com.example.galih_laporkampus.ui
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -21,13 +24,31 @@ fun LayarDaftar(semua: List<Laporan>) {
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Text("LaporKampus", fontSize = 28.sp)
-        Text("${laporanTampil.size} laporan aktif", color = Color.Gray)
-        laporanTampil.forEach { laporan ->
-            KartuLaporan(
-                ringkas = laporan,
-                onKlik = { println("Laporan ${laporan.id} dipilih") }
-            )
+        Text(
+            text = "LaporKampus",
+            fontSize = 28.sp
+        )
+
+        Text(
+            text = "${laporanTampil.size} laporan aktif",
+            color = Color.Gray
+        )
+
+        LazyColumn(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            items(
+                items = laporanTampil,
+                key = { laporan -> laporan.id }
+            ) { laporan ->
+                KartuLaporan(
+                    ringkas = laporan,
+                    onKlik = {
+                        println("Laporan ${laporan.id} dipilih")
+                    }
+                )
+            }
         }
     }
 }

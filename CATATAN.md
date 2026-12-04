@@ -797,3 +797,54 @@ Menggunakan filter untuk menghilangkan laporan berstatus Selesai.
 Menggunakan sortedByDescending berdasarkan ID laporan.
 
 Menampilkan daftar hasil pengolahan.
+
+COMMIT 20 — M3-B3-S3: bandingkan Column dan LazyColumn
+
+Tebakan:
+Saya memperkirakan Column dengan forEach akan membuat seluruh komponen daftar sekaligus. Sementara itu, LazyColumn akan membuat atau menyusun item sesuai kebutuhan tampilan ketika pengguna melakukan scrolling.
+
+Hasil:
+
+Pengujian menggunakan 200 laporan:
+
+Column dan forEach:
+
+[Deskripsikan perilaku scrolling dan apa yang diamati.]
+
+LazyColumn:
+
+[Deskripsikan perilaku scrolling dan apa yang diamati.]
+
+Perbedaan yang saya amati:
+
+[Tuliskan perbedaan yang benar-benar terlihat. Jangan mencantumkan angka performa jika tidak diukur.]
+
+Error:
+[Tuliskan error jika ada. Jika tidak ada, tulis: Tidak ditemukan error.]
+
+Penjelasan:
+Column menyusun seluruh komponen anak yang diberikan kepadanya. Jika daftar berisi banyak item, seluruh item akan dibuat dalam susunan tersebut.
+
+LazyColumn menggunakan pendekatan lazy, yaitu hanya membuat dan menyusun item yang diperlukan untuk tampilan saat ini beserta area yang dipersiapkan untuk scrolling. Pendekatan ini lebih sesuai untuk daftar panjang karena tidak harus langsung membuat seluruh item seperti pendekatan Column biasa.
+
+Bukti screenshot:
+
+docs/screenshots/m3-b3-column.png
+
+docs/screenshots/m3-b3-lazycolumn.png
+
+Yang saya ubah:
+
+Membuat data pengujian berisi 200 laporan dengan ID unik.
+
+Menampilkan daftar menggunakan Column dan forEach.
+
+Mengganti tampilan daftar menjadi LazyColumn.
+
+Menggunakan items() untuk menampilkan setiap laporan.
+
+Menggunakan KartuLaporan() pada setiap item.
+
+Menambahkan callback untuk mencetak ID laporan yang dipilih.
+
+Menguji scrolling dan callback kartu.
