@@ -950,3 +950,44 @@ Menambahkan field dengan rememberSaveable.
 Menguji kedua field menggunakan emulator Android.
 
 Memutar emulator dan membandingkan nilai sebelum dan sesudah rotasi.
+
+COMMIT 23 — M4-B1-S3: tiga gaya penulisan state Compose
+
+Tebakan:
+Saya memperkirakan ketiga cara penulisan state akan menghasilkan fungsi yang sama, yaitu mempertahankan nilai dan memperbarui tampilan ketika nilainya berubah.
+
+Hasil:
+
+Percobaan 1 — Delegated state dengan by:
+
+[Catat hasil pengujian.]
+
+Percobaan 2 — Menggunakan .value:
+
+[Catat hasil pengujian.]
+
+Percobaan 3 — Delegated state dengan rememberSaveable:
+
+[Catat hasil pengujian.]
+
+Error:
+[Tuliskan error jika ada. Jika tidak ada, tulis: Tidak ditemukan error.]
+
+Penjelasan:
+State Compose dapat ditulis menggunakan beberapa bentuk sintaks.
+
+Penggunaan by memanfaatkan property delegate agar nilai state dapat dibaca dan diubah seperti variabel biasa. Sementara itu, .value mengakses nilai state secara langsung melalui objek MutableState.
+
+rememberSaveable menggunakan mekanisme penyimpanan state yang didukung agar nilai dapat dipulihkan setelah perubahan konfigurasi tertentu.
+
+Ketiga cara tersebut memiliki tujuan yang berkaitan dengan pengelolaan state, tetapi mekanisme penyimpanannya tidak sepenuhnya sama.
+
+Yang saya ubah:
+
+Membuat percobaan state menggunakan by dan remember.
+
+Membuat percobaan state menggunakan .value.
+
+Membuat percobaan state menggunakan rememberSaveable.
+
+Menguji perubahan nilai pada setiap variasi.
