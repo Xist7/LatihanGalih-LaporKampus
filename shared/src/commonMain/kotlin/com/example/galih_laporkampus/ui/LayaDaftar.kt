@@ -14,41 +14,11 @@ import com.example.galih_laporkampus.model.Laporan
 import com.example.galih_laporkampus.model.StatusLaporan
 
 @Composable
-fun LayarDaftar(semua: List<Laporan>) {
-    val laporanTampil = semua
-        .filter { it.status !is StatusLaporan.Selesai }
-        .sortedByDescending { it.id }
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-        Text(
-            text = "LaporKampus",
-            fontSize = 28.sp
-        )
-
-        Text(
-            text = "${laporanTampil.size} laporan aktif",
-            color = Color.Gray
-        )
-
-        LazyColumn(
-            modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            items(
-                items = laporanTampil,
-                key = { laporan -> laporan.id }
-            ) { laporan ->
-                KartuLaporan(
-                    ringkas = laporan,
-                    onKlik = {
-                        println("Laporan ${laporan.id} dipilih")
-                    }
-                )
-            }
-        }
-    }
+fun LayarDaftar(
+    semua: List<Laporan>,
+    bukaDetail: (Int) -> Unit = {},
+    bukaForm: () -> Unit = {}
+) {
+    // Hitung laporanTampil dari semua di dalam fungsi,
+    // lalu tampilkan tombol tambah dan LazyColumn berisi KartuLaporan.
 }

@@ -38,8 +38,7 @@ fun FormLaporanScreen(
         }
 
         Button(onClick = {
-            viewModel.mencobaKirim()
-            if (state.bisaKirim) selesai()
+            if (viewModel.simpanLaporan()) selesai()
         }) {
             Text("Kirim")
         }

@@ -21,10 +21,18 @@ import galihlaporkampus.shared.generated.resources.compose_multiplatform
 import androidx.compose.runtime.Composable
 import com.example.galih_laporkampus.data.buatDaftarUji200
 import com.example.galih_laporkampus.ui.LayarDaftar
+import com.example.galih_laporkampus.data.PenyimpananLaporan
+import com.example.galih_laporkampus.model.Laporan
 @Composable
 @Preview
 fun App() {
+    val semua by PenyimpananLaporan.semua.collectAsState()
+
     MaterialTheme {
-        LayarDaftar(semua = buatDaftarUji200())
+        LayarDaftar(
+            semua = semua,
+            bukaDetail = { id -> println("Buka detail $id") },
+            bukaForm = { println("Buka form") }
+        )
     }
 }
