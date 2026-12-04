@@ -581,3 +581,37 @@ Menampilkan judul aplikasi, jumlah laporan, dan tiga laporan pertama.
 Menguji tiga variasi verticalArrangement.
 
 Mengembalikan susunan akhir ke Arrangement.spacedBy(12.dp).
+
+COMMIT 15 — M3-B2-S2: BarisLokasi weight 2 banding 1
+
+Tebakan:
+Saya memperkirakan penggunaan weight(2f) dan weight(1f) akan membagi lebar Row dengan perbandingan 2:1. Dengan demikian, bagian lokasi akan memperoleh ruang lebih besar daripada bagian waktu.
+
+Hasil:
+Komponen lokasi mendapatkan sekitar dua pertiga dari lebar yang tersedia, sedangkan komponen waktu mendapatkan sekitar sepertiganya.
+
+Ketika teks lokasi dibuat lebih panjang, pembagian lebar tetap mengikuti perbandingan weight yang telah ditentukan.
+
+Error:
+Tidak ditemukan error.
+
+Penjelasan:
+weight digunakan untuk membagi sisa ruang yang tersedia di dalam Row berdasarkan perbandingan nilai weight masing-masing komponen.
+
+Pada pengujian ini, lokasi menggunakan weight(2f) dan waktu menggunakan weight(1f). Total weight adalah 3, sehingga lokasi memperoleh 2/3 lebar dan waktu memperoleh 1/3 lebar yang tersedia.
+
+Pembagian tersebut tidak ditentukan oleh panjang teks, melainkan oleh nilai weight.
+
+Yang saya ubah:
+
+Membuat ui/BarisLokasi.kt.
+
+Menggunakan Row untuk menyusun lokasi dan waktu secara horizontal.
+
+Memberikan Modifier.weight(2f) pada teks lokasi.
+
+Memberikan Modifier.weight(1f) pada teks waktu.
+
+Menambahkan background berbeda agar pembagian ruang terlihat.
+
+Menguji menggunakan lokasi pendek dan lokasi panjang.
