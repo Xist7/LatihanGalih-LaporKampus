@@ -341,3 +341,42 @@ Menukar urutan menjadi map kemudian filter.
 Memperbaiki kondisi filter menjadi it != "Menunggu petugas".
 
 Menjalankan kembali program untuk memastikan hasilnya sesuai.
+
+COMMIT 9 — M2-B3-S3: SumberLaporanPalsu.pantau memancarkan tiga status
+
+Tebakan:
+Saya memperkirakan fungsi pantau() yang awalnya hanya memancarkan satu laporan akan menghasilkan satu keluaran. Setelah ditambahkan tiga pemanggilan emit(), saya memperkirakan tiga perubahan status akan ditampilkan secara bertahap.
+
+Hasil:
+
+Keluaran program:
+
+#7 Proyektor mati, GKU 1 R201 -> Menunggu petugas
+#7 Proyektor mati, GKU 1 R201 -> Ditangani Pak Joko
+#7 Proyektor mati, GKU 1 R201 -> Selesai: Lampu proyektor diganti
+
+Ketiga status muncul secara bertahap mengikuti delay yang diberikan.
+
+Error:
+[Tuliskan error jika ada. Jika tidak ada, tulis: Tidak ditemukan error.]
+
+Penjelasan:
+Interface Sumber<T> digunakan untuk mendefinisikan sumber data yang memiliki fungsi mengambil data dan memantau data.
+
+Kelas SumberLaporanPalsu mengimplementasikan interface tersebut untuk menghasilkan data laporan contoh. Fungsi pantau() mengembalikan Flow yang memancarkan laporan dengan status berbeda menggunakan emit().
+
+Dengan demikian, satu laporan dapat mengalami beberapa perubahan status yang dapat diamati secara bertahap.
+
+Yang saya ubah:
+
+Membuat interface generik Sumber<T> pada data/Sumber.kt.
+
+Membuat fungsi contohLaporan().
+
+Membuat kelas SumberLaporanPalsu.
+
+Mengimplementasikan fungsi ambil() dan pantau().
+
+Membuat tiga emisi laporan dengan status Baru, Diproses, dan Selesai.
+
+Membuat pengujian pada latihan/sumberpalsu/Main.kt.
