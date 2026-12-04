@@ -38,33 +38,59 @@ import androidx.compose.material3.Text
 fun App() {
     MaterialTheme {
         val nav = rememberNavController()
-        NavHost(
-            navController = nav,
-            startDestination = RuteBeranda
-        ) {
-            composable<RuteBeranda> {
-                val semua by PenyimpananLaporan.semua.collectAsState()
-                LayarDaftar(
-                    semua = semua,
-                    bukaDetail = { id -> nav.navigate(RuteDetail(id)) },
-                    bukaForm = { nav.navigate(RuteForm) }
-                )
+        Scaffold(
+            bottomBar = {
+                NavigationBar {
+                    NavigationBarItem(
+                        selected = false,
+                        onClick = { nav.navigate(RuteBeranda) },
+                        icon = { Text("⌂") },
+                        label = { Text("Beranda") }
+                    )
+                    NavigationBarItem(
+                        selected = false,
+                        onClick = { nav.navigate(RuteAsisten) },
+                        icon = { Text("A") },
+                        label = { Text("Asisten") }
+                    )
+                    NavigationBarItem(
+                        selected = false,
+                        onClick = { nav.navigate(RuteProfil) },
+                        icon = { Text("P") },
+                        label = { Text("Profil") }
+                    )
+                }
             }
-            composable<RuteForm> {
-                FormLaporanScreen(
-                    selesai = { nav.popBackStack() }
-                )
-            }
-            composable<RuteDetail> { entry ->
-                val route = entry.toRoute<RuteDetail>()
-                Text("Detail laporan id ${route.id}")
-            }
-            composable<RuteAsisten> {
-                Text("Halaman Asisten")
-            }
-            composable<RuteProfil> {
-                Text("Halaman Profil")
+        ) { innerPadding ->
+            NavHost(
+                navController = nav,
+                startDestination = RuteBeranda
+            ) {
+                composable<RuteBeranda> {
+                    val semua by PenyimpananLaporan.semua.collectAsState()
+                    LayarDaftar(
+                        semua = semua,
+                        bukaDetail = { id -> nav.navigate(RuteDetail(id)) },
+                        bukaForm = { nav.navigate(RuteForm) }
+                    )
+                }
+                composable<RuteForm> {
+                    FormLaporanScreen(
+                        selesai = { nav.popBackStack() }
+                    )
+                }
+                composable<RuteDetail> { entry ->
+                    val route = entry.toRoute<RuteDetail>()
+                    Text("Detail laporan id ${route.id}")
+                }
+                composable<RuteAsisten> {
+                    Text("Halaman Asisten")
+                }
+                composable<RuteProfil> {
+                    Text("Halaman Profil")
+                }
             }
         }
+
     }
 }
