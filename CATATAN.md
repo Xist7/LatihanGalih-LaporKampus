@@ -721,3 +721,43 @@ Menambahkan padding 8 dp setelah background.
 Membuat gambar prediksi di kertas.
 
 Membandingkan gambar prediksi dengan hasil pada emulator.
+
+MINGGU 3 — BAGIAN 3: KARTU LAPORAN DAN LAZY COLUMN
+
+COMMIT 18 — M3-B3-S1: KartuLaporan dengan callback
+
+Tebakan:
+Saya memperkirakan KartuLaporan() dapat menerima objek laporan dan callback sebagai parameter. Ketika kartu ditekan, fungsi yang diberikan melalui onKlik akan dijalankan.
+
+Hasil:
+
+Pengujian pemanggilan kartu:
+
+Callback kosong: [Jelaskan hasil tampilan kartu.]
+
+Callback mencetak ID: [Tuliskan hasil yang muncul ketika kartu ditekan.]
+
+Callback menjalankan aksi lain: [Jelaskan aksi yang terjadi.]
+
+Error:
+[Tuliskan error jika ada. Jika tidak ada, tulis: Tidak ditemukan error.]
+
+Penjelasan:
+KartuLaporan() merupakan composable yang menerima data laporan melalui parameter ringkas dan menerima tindakan melalui parameter onKlik.
+
+Callback memungkinkan komponen menjalankan tindakan yang ditentukan oleh pemanggilnya. Dengan demikian, komponen kartu tidak perlu mengetahui secara langsung apa yang harus dilakukan ketika ditekan.
+
+Pemisahan ini membuat komponen dapat digunakan kembali untuk berbagai kebutuhan, seperti menampilkan informasi, mencetak ID laporan, atau membuka halaman detail.
+
+Yang saya ubah:
+
+Membuat ui/KartuLaporan.kt.
+
+Menerima objek Laporan melalui parameter ringkas.
+
+Menampilkan judul, lokasi, dan status laporan.
+
+Menambahkan Modifier.clickable() dengan callback onKlik.
+
+Menguji tiga variasi callback.
+
