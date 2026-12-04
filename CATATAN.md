@@ -901,3 +901,52 @@ Mengubah variabel menjadi remember { mutableStateOf("") }.
 Menambahkan teks untuk mengamati perubahan judul.
 
 Menguji dengan dan tanpa remember.
+
+COMMIT 22 — M4-B1-S2: remember dibanding rememberSaveable
+
+Tebakan:
+Saya memperkirakan nilai yang disimpan menggunakan remember dapat bertahan selama composable masih berada dalam komposisi, tetapi dapat hilang ketika Activity dibuat ulang karena rotasi.
+
+Saya memperkirakan rememberSaveable dapat memulihkan nilai yang didukung saved instance state setelah rotasi.
+
+Hasil:
+
+Sebelum rotasi:
+
+Nilai field remember: [Isi teks yang dimasukkan.]
+
+Nilai field rememberSaveable: [Isi teks yang dimasukkan.]
+
+Setelah rotasi:
+
+Nilai field remember: [Catat hasil sebenarnya.]
+
+Nilai field rememberSaveable: [Catat hasil sebenarnya.]
+
+Error:
+[Tuliskan error jika ada. Jika tidak ada, tulis: Tidak ditemukan error.]
+
+Bukti screenshot:
+
+docs/screenshots/m4-b1-s2-sebelum-rotasi.png
+
+docs/screenshots/m4-b1-s2-sesudah-rotasi.png
+
+Penjelasan:
+remember mempertahankan state selama composable tetap berada dalam komposisi, tetapi tidak secara otomatis menyimpan nilai untuk pemulihan ketika Activity dibuat ulang.
+
+rememberSaveable dapat menyimpan dan memulihkan nilai yang didukung melalui mekanisme saved instance state. Fitur ini berguna untuk mempertahankan input pengguna ketika terjadi perubahan konfigurasi seperti rotasi layar.
+
+Namun, rememberSaveable bukan penyimpanan permanen seperti database.
+
+Yang saya ubah:
+
+Membuat composable UjiRotasi.
+
+Menambahkan field dengan remember.
+
+Menambahkan field dengan rememberSaveable.
+
+Menguji kedua field menggunakan emulator Android.
+
+Memutar emulator dan membandingkan nilai sebelum dan sesudah rotasi.
