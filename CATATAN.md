@@ -296,3 +296,48 @@ Menggunakan flow { } dan emit() untuk memancarkan tiga status laporan.
 Membuat program pengujian pada latihan/collectdua/Main.kt.
 
 Melakukan collect sebanyak dua kali dan mengukur waktu eksekusinya.
+
+COMMIT 8 — M2-B3-S2: tukar urutan filter dan map, perbaiki tipe
+
+Tebakan:
+Saya memperkirakan program akan tetap menampilkan status yang sama jika urutan filter dan map diubah. Namun, saya menduga akan terjadi error karena tipe data yang diterima oleh filter berubah setelah proses map.
+
+Hasil:
+
+Urutan awal:
+
+.filter { it !is StatusLaporan.Baru }
+.map { it.label() }
+
+Hasilnya adalah dua status selain Baru.
+
+Setelah urutan ditukar, muncul error. Setelah kondisi filter diperbaiki menjadi perbandingan String, program kembali berjalan dengan hasil yang sama.
+
+Error:
+
+[TEMPEL ERROR LENGKAP DARI ANDROID STUDIO]
+
+Contoh jenis error yang diharapkan:
+
+Incompatible types: StatusLaporan.Baru and String
+
+Penjelasan:
+Operator filter digunakan untuk menyaring elemen berdasarkan kondisi tertentu, sedangkan map digunakan untuk mengubah setiap elemen menjadi nilai baru.
+
+Pada urutan awal, filter menerima objek StatusLaporan, sehingga bisa memeriksa apakah status merupakan StatusLaporan.Baru.
+
+Setelah map dijalankan terlebih dahulu, tipe elemen berubah menjadi String karena fungsi label() menghasilkan teks. Oleh karena itu, pemeriksaan menggunakan is StatusLaporan.Baru tidak lagi sesuai.
+
+Menurut saya, urutan filter terlebih dahulu lebih aman karena penyaringan dilakukan berdasarkan objek status aslinya, bukan berdasarkan teks label yang dapat berubah.
+
+Yang saya ubah:
+
+Membuat program pengujian pada latihan/urutanoperator/Main.kt.
+
+Menguji urutan filter kemudian map.
+
+Menukar urutan menjadi map kemudian filter.
+
+Memperbaiki kondisi filter menjadi it != "Menunggu petugas".
+
+Menjalankan kembali program untuk memastikan hasilnya sesuai.
